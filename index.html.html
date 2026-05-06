@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Mini E-Commerce Animasi</title>
+    <style>
+        body {
+    margin: 0;
+    font-family: Arial;
+    background-color: lightblue;
+    width: 75%;
+    margin-left: 12.5%;
+}
+
+/* HEADER */
+header {
+    background-color: black;
+    color: white;
+    padding: 3px;
+    text-align: center;
+}
+
+.header2 {
+background-color: black;
+    color: white;
+    padding: 3px;
+    text-align: center;
+}
+
+/* CONTAINER */
+.product-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 60px;
+    padding: 40px;
+    background-color:white ;
+}
+
+/* CARD */
+.card1 {
+    background: white;
+    
+    border-radius: 15px;
+    padding: 15px;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    transform: translateY(50px);
+    opacity: 0;
+    animation: fadeUp 0.8s forwards;
+}
+
+
+/* STAGGER EFFECT */
+.card:nth-child(1){ animation-delay: 0.2s; }
+.card:nth-child(2){ animation-delay: 0.4s; }
+.card:nth-child(3){ animation-delay: 0.6s; }
+.card:nth-child(4){ animation-delay: 0.8s; }
+
+/* IMAGE */
+.image {
+    
+    height: 180px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    object-fit: cover;
+    background-image: url(nike.webp );
+     background-size: cover;
+    background-position: center;
+}
+
+.image2{
+    height: 180px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    background-image: url(suunto.webp );
+    background-size: cover;
+    background-position: center;
+}
+.image3{
+    height: 180px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    background-image: url(headphone.webp );
+     background-size: cover;
+    background-position: center;
+}
+.image4{
+    height: 180px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    background-image: url(backpack.webp );
+     background-size: cover;
+    background-position: center;
+}
+.image5{
+    height: 180px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    background-image: url(speaker.avif );
+    background-size: cover;
+    background-position: center;
+}
+.image6{
+    height: 180px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    background-image: url(abi\ dan\ dave.jpg );
+    background-size: cover;
+    background-position: center;
+}
+
+
+/* SHIMMER EFFECT */
+.shimmer {
+    position: relative;
+    overflow: hidden;
+}
+
+.shimmer::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255,255,255,0.5),
+        transparent
+    );
+    animation: shimmer 1.5s infinite;
+}
+
+/* BUTTON */
+button {
+    background: #111;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #ff4d4d;
+    transform: scale(1.1);
+}
+
+/* HOVER 3D EFFECT */
+.card:hover {
+    transform: perspective(1000px) rotateY(8deg) scale(1.05);
+    transition: 0.4s;
+}
+
+/* ANIMATIONS */
+@keyframes fadeUp {
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+@keyframes shimmer {
+    100% {
+        left: 100%;
+    }
+}
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>MyShop</h1>
+    </header>
+
+    
+    <section class="product-container">
+
+        <div class="card1">
+            <div class="image shimmer"></div>
+            Lorem ipsum dolor sit amet consectetur adipisicing elit. Et, quasi!
+            <h3>Sepatu Sneakers</h3>
+            <p class="price">Rp 199.000</p>
+            <button>Beli Sekarang</button>
+        </div>
+
+        <div class="card2">
+            <div class="image2 shimmer"></div>
+            <p>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Debitis, perspiciatis?</p>
+            <h3>Jam Tangan</h3>
+            <p class="price">Rp 299.000</p>
+            <button>Beli Sekarang</button>
+        </div>
+
+        <div class="card">
+            <div class="image3 shimmer"></div>
+            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Natus, commodi.</p>
+            <h3>Headphone</h3>
+            <p class="price">Rp 1.000.000</p>
+            <button>Beli Sekarang</button>
+        </div>
+        </section>
+
+        <header class="header2"><h1>Shop By Category</h1></header>
+
+        <section class="product-container">
+
+        
+
+        <div class="card">
+            <div class="image4 shimmer"></div>
+            <h3>Backpack</h3>
+            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Natus, tempore?</p>
+        </div>
+
+         <div class="card">
+            <div class="image5 shimmer"></div>
+            <h3>Speaker</h3>
+            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Veritatis, illum?</p>
+
+
+            <div class="card">
+            <div class="image6 shimmer"></div>
+            <h3>Speaker</h3>
+            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Veritatis, illum?</p>
+            
+          
+        </div>
+        </section>
+
+
+</body>
+
+</html>
